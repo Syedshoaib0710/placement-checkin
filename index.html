@@ -24,6 +24,8 @@ h1 span{display:inline-block;background:var(--pink);color:#fff;padding:0 .18em;b
 .drive{display:flex;gap:12px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:10px 12px;margin-top:10px}
 .date{flex:none;text-align:center;background:var(--ink);color:var(--paper);border-radius:10px;padding:4px 10px;min-width:62px;line-height:1.1}
 .date b{display:block;font-size:1.4rem}.date small{font-size:.7rem;letter-spacing:.08em}
+a.drive{color:inherit;text-decoration:none;transition:transform .12s,box-shadow .12s}
+a.drive:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
 .drive h3{margin:0;font-size:1.05rem}.drive p{margin:0;font-size:.85rem;opacity:.8}
 .left{display:inline-block;margin-top:3px;font-size:.75rem;font-weight:700;background:var(--pink);color:#fff;border-radius:99px;padding:1px 9px}
 .q{margin:16px 0 6px;font-weight:700}
@@ -48,21 +50,44 @@ pre{white-space:pre-wrap;text-align:left;background:#fff;border:3px solid var(--
 .contact a{color:var(--ink);font-weight:800;text-decoration:underline;text-underline-offset:3px;word-break:break-all}
 footer{margin-top:34px;text-align:center;font-weight:700;border-top:3px solid var(--ink);padding-top:16px}
 footer span{display:block;font-weight:400;font-size:.85rem;opacity:.7;margin-top:2px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.card{position:relative;transition:transform .2s}
+.card:hover{transform:rotate(-.5deg)}
+.sticker{position:absolute;top:-15px;right:14px;background:var(--pink);color:#fff;border:3px solid var(--ink);border-radius:99px;padding:2px 12px;font-weight:800;font-size:.78rem;letter-spacing:.03em;transform:rotate(5deg);box-shadow:3px 3px 0 var(--ink)}
+.sticker.alt{background:var(--sun);color:var(--ink);transform:rotate(-4deg)}
+.chips button:hover,.big button:hover{transform:translateY(-2px) rotate(-1.5deg)}
+.ticker{overflow:hidden;background:var(--ink);color:var(--sun);white-space:nowrap}
+.ticker div{display:inline-block;padding:9px 0;font-weight:800;letter-spacing:.08em;font-size:.82rem;animation:tick 26s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+.prog{position:fixed;left:0;right:0;bottom:0;height:8px;background:var(--ink);z-index:50}
+.prog i{display:block;height:100%;width:0;background:var(--pink);transition:width .35s}
+.blob{position:fixed;z-index:-1;pointer-events:none}
+.b1{width:130px;height:130px;border-radius:50%;background:var(--lilac);border:3px solid var(--ink);right:-40px;top:150px}
+.b2{width:110px;height:110px;background:var(--sun);border:3px solid var(--ink);border-radius:28px;left:-45px;top:58%;transform:rotate(18deg)}
+.b3{width:90px;height:90px;border-radius:50%;background:var(--mint);border:3px solid var(--ink);right:-30px;bottom:14%}
+.conf{position:fixed;top:-20px;z-index:100;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.tag{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem;background:var(--ink);color:var(--paper);padding:2px 10px;border-radius:99px;margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.ticker div{animation:none!important}}
 </style>
 </head>
 <body>
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+<div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 <main>
 <div id="formWrap">
 <h1>placement <span>check-in</span></h1>
-<p class="lead">Takes 1 minute. Tell us where you stand so we can plan better for everyone.</p>
+<p class="lead">Quick check-in. One minute, no cap. Tell us where you stand so we can plan better for everyone.</p>
 
 <div class="card sun">
+<span class="sticker">mark your calendar</span>
 <h2>upcoming drives</h2>
 <div id="drives"></div>
 </div>
 
 <div class="card">
+<span class="sticker alt">1 min</span>
 <div class="q" style="margin-top:0">Your name</div><input type="text" id="name" autocomplete="name">
 <div class="q">USN / roll number</div><input type="text" id="usn" autocapitalize="characters">
 <div class="q">Where are you right now?</div>
@@ -73,7 +98,8 @@ footer span{display:block;font-weight:400;font-size:.85rem;opacity:.7;margin-top
 </div>
 
 <div class="card mint sec" id="placedSec">
-<h2>nice, where?</h2>
+<span class="tag">status: placed</span>
+<h2>okay, where did you land?</h2>
 <div class="q">Pick the company (or companies)</div>
 <div class="chips" id="placedChips"></div>
 <div class="q">Not in the list? Type it here</div><input type="text" id="otherCo">
@@ -82,7 +108,8 @@ footer span{display:block;font-weight:400;font-size:.85rem;opacity:.7;margin-top
 </div>
 
 <div class="card lil sec" id="notSec">
-<h2>not yet? we’ve got you</h2>
+<span class="tag">status: still in the race</span>
+<h2>no stress, we’ve got you</h2>
 <div class="q">Drives you’ve already attended</div>
 <div class="chips" id="attChips"></div>
 <div class="q">Upcoming drives you want to attend</div>
@@ -91,12 +118,12 @@ footer span{display:block;font-weight:400;font-size:.85rem;opacity:.7;margin-top
 <div class="chips" id="helpChips"></div>
 </div>
 
-<button class="go" id="send">Submit</button>
+<button class="go" id="send">Send it</button>
 <p class="msg" id="msg" role="status"></p>
 </div>
 
 <div class="card mint" id="done">
-<h2>Submitted</h2>
+<h2>You’re all set</h2>
 <p id="doneTxt">Thanks, we’ve got your response.</p>
 <div id="doneDrives"></div>
 <pre id="copyBox" hidden></pre>
@@ -116,14 +143,17 @@ footer span{display:block;font-weight:400;font-size:.85rem;opacity:.7;margin-top
 <script>
 /* ===================== EDIT THESE ===================== */
 // Paste your Google Apps Script web app URL (same one as the feedback form works after you update the script).
-const SHEET_URL = "https://script.google.com/macros/s/AKfycbzWvxZ2i-l-vmxCOpcinz1bsXGIdskV8ZRK_RuJLuYjL4Lns4oXQKzagewCmz201HQ89A/exec";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbxh4nM0c0tNbaJT75kSgFeoNmAjTeUDcUU69QcSxEbMJ2JtGgtdYy0hRSpdGMYIbQ/exec";
 
 // Companies that conducted drives in your college (one name per line, in quotes, comma at the end).
 const COMPANIES=["Echo Brains","VStand4You","Avgova Solutions","TAP Academy","Destination Careers","String Stack","Electrobtech","GQT","Fortune Cloud","Dhee Coding Lab","KIA Motors","Foxconn","MRF"];
 
 // Upcoming drives. date format is YYYY-MM-DD. Past dates are hidden automatically.
 const UPCOMING=[
-  {company:"Pentagon",date:"2026-12-07",mode:"On campus (offline drive)",note:""}
+  {company:"Pentagon",date:"2026-12-07",mode:"On campus (offline drive)",note:""},
+  // date is optional. Leave it out if not announced and the card shows "TBA".
+  {company:"6th Recruitment Drive at SBR, Kalaburagi",date:"2026-12-06",mode:"Registration required",note:"tap to register",
+   link:"https://docs.google.com/forms/d/e/1FAIpQLSdLpb2seMQIZ5iKg1QofQ-cV-7FLW8f-WuDKPwor1fCjait5Q/viewform"}
 ];
 
 const HELP=["Aptitude","Coding","Resume","Mock interviews","Communication","Off-campus openings"];
@@ -153,18 +183,22 @@ function renderOffers(){
 const $=id=>document.getElementById(id);
 const MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
 const today=new Date();today.setHours(0,0,0,0);
-const live=UPCOMING.map(u=>({...u,d:new Date(u.date+"T00:00:00")})).filter(u=>u.d>=today).sort((a,b)=>a.d-b.d);
+const live=UPCOMING.map(u=>({...u,d:u.date?new Date(u.date+"T00:00:00"):null})).filter(u=>!u.d||u.d>=today).sort((a,b)=>(a.d?a.d.getTime():9e15)-(b.d?b.d.getTime():9e15));
 
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function renderDrives(target){
   target.textContent="";
   if(!live.length){target.appendChild(el("p","","Upcoming drive dates will be posted here soon."));return}
   live.forEach(u=>{
-    const days=Math.round((u.d-today)/864e5);
-    const r=el("div","drive");
-    const dt=el("div","date");dt.appendChild(el("b","",String(u.d.getDate())));dt.appendChild(el("small","",MON[u.d.getMonth()]));
+    const days=u.d?Math.round((u.d-today)/864e5):null;
+    const r=u.link?el("a","drive"):el("div","drive");
+    if(u.link){r.href=u.link;r.target="_blank";r.rel="noopener noreferrer";r.classList.add("lnk")}
+    const dt=el("div","date");
+    if(u.d){dt.appendChild(el("b","",String(u.d.getDate())));dt.appendChild(el("small","",MON[u.d.getMonth()]))}
+    else{dt.appendChild(el("b","","TBA"));dt.appendChild(el("small","","DATE"))}
     const info=el("div");info.appendChild(el("h3","",u.company));info.appendChild(el("p","",u.note?u.mode+" · "+u.note:u.mode));
-    info.appendChild(el("span","left",days===0?"today":days===1?"tomorrow":"in "+days+" days"));
+    if(u.d)info.appendChild(el("span","left",days===0?"today":days===1?"tomorrow":"in "+days+" days"));
+    if(u.link){const g=el("span","left","register here");g.style.background="var(--ink)";g.style.marginLeft=u.d?"6px":"0";info.appendChild(g)}
     r.append(dt,info);target.appendChild(r);
   });
 }
@@ -211,10 +245,10 @@ $("send").onclick=async()=>{
   let ok=false;
   if(SHEET_URL){
     try{await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(r)});ok=true}catch(e){}
-    if(!ok){$("msg").textContent="Couldn’t send. Check your connection and tap Submit again.";$("send").disabled=false;return}
+    if(!ok){$("msg").textContent="Couldn’t send. Check your connection and tap Send it again.";$("send").disabled=false;return}
   }
   $("formWrap").style.display="none";$("done").style.display="block";scrollTo(0,0);
-  if(status==="Placed"){$("doneTxt").textContent="Congratulations! Thanks for updating us."}
+  if(status==="Placed"){boom();$("doneTxt").textContent="Congratulations, you made it. Thanks for updating us."}
   else{$("doneTxt").textContent="Your response is in. Here’s what’s coming up, so keep your resume ready.";renderDrives($("doneDrives"))}
   if(!ok){
     const t=Object.entries(r).filter(([k])=>k!=="_tab").map(([k,v])=>k+": "+v).join("\n");
@@ -222,6 +256,34 @@ $("send").onclick=async()=>{
     $("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(t);$("copyBtn").textContent="Copied"}catch(e){}};
   }
 };
+/* ticker, progress, confetti */
+(function(){
+  const nx=live.find(u=>u.d);
+  const dd=nx?Math.round((nx.d-today)/864e5):0;
+  const items=["PLACEMENT CHECK-IN","LAEC BIDAR",nx?("NEXT DRIVE: "+nx.company.toUpperCase()+(dd===0?" TODAY":dd===1?" TOMORROW":" IN "+dd+" DAYS")):"TAP A DRIVE BELOW TO REGISTER","UPDATE YOUR STATUS"];
+  const line=items.join("   //   ")+"   //   ";
+  $("tick").textContent=line.repeat(4);
+})();
+function progress(){
+  let n=0;
+  if($("name").value.trim())n++;
+  if($("usn").value.trim())n++;
+  if(status)n++;
+  if(status==="Not placed yet"||(status==="Placed"&&names().length&&names().every(x=>OFF[x]&&OFF[x].offer)))n++;
+  $("progBar").style.width=(n*25)+"%";
+}
+document.addEventListener("input",progress);
+document.addEventListener("click",()=>setTimeout(progress,0));
+function boom(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const cols=["#ff5aa5","#ffd23f","#7fd8ff","#9af0c0","#c8b5ff","#16121f"];
+  for(let i=0;i<46;i++){
+    const c=document.createElement("div");c.className="conf";
+    const sz=7+Math.random()*8;
+    c.style.cssText="left:"+Math.random()*100+"%;width:"+sz+"px;height:"+(sz*(Math.random()>.5?1:2.2))+"px;background:"+cols[i%cols.length]+";border-radius:"+(Math.random()>.6?"50%":"2px")+";animation-duration:"+(1.8+Math.random()*1.8)+"s;animation-delay:"+Math.random()*.5+"s";
+    document.body.appendChild(c);setTimeout(()=>c.remove(),4200);
+  }
+}
 </script>
 </body>
 </html>
