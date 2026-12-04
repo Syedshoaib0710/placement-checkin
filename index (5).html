@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>placement check-in</title>
+<meta name="description" content="Class placement status and upcoming drives.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16121f;--paper:#fff7ec;--lilac:#c8b5ff;--pink:#ff5aa5;--sun:#ffd23f;--sky:#7fd8ff;--mint:#9af0c0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.45 "Bricolage Grotesque",system-ui,sans-serif;
+background-image:radial-gradient(var(--ink) 1px,transparent 1.2px);background-size:22px 22px}
+body::before{content:"";position:fixed;inset:0;background:var(--paper);opacity:.93;z-index:-1}
+main{max-width:620px;margin:0 auto;padding:24px 16px 70px}
+h1{font-size:clamp(2.6rem,12vw,4.4rem);line-height:.92;margin:12px 0 10px;font-weight:800;letter-spacing:-.03em}
+h1 span{display:inline-block;background:var(--pink);color:#fff;padding:0 .18em;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transform:rotate(-2.5deg)}
+.lead{font-size:1.1rem;margin:0 0 26px;max-width:36ch}
+.card{border:3px solid var(--ink);border-radius:20px;padding:18px;margin-bottom:22px;box-shadow:7px 7px 0 var(--ink);background:#fff}
+.card h2{font-size:1.5rem;margin:0 0 4px;font-weight:800;letter-spacing:-.02em}
+.sun{background:var(--sun)}.lil{background:var(--lilac)}.mint{background:var(--mint)}.sky{background:var(--sky)}
+.drive{display:flex;gap:12px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:10px 12px;margin-top:10px}
+.date{flex:none;text-align:center;background:var(--ink);color:var(--paper);border-radius:10px;padding:4px 10px;min-width:62px;line-height:1.1}
+.date b{display:block;font-size:1.4rem}.date small{font-size:.7rem;letter-spacing:.08em}
+.drive h3{margin:0;font-size:1.05rem}.drive p{margin:0;font-size:.85rem;opacity:.8}
+.left{display:inline-block;margin-top:3px;font-size:.75rem;font-weight:700;background:var(--pink);color:#fff;border-radius:99px;padding:1px 9px}
+.q{margin:16px 0 6px;font-weight:700}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big button{font:inherit;font-weight:800;font-size:1.05rem;padding:16px 8px;border:3px solid var(--ink);border-radius:16px;background:#fff;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.big button[aria-pressed=true]{background:var(--pink);color:#fff;transform:translate(-2px,-2px) rotate(-1.5deg);box-shadow:4px 4px 0 var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-weight:600;padding:7px 13px;border:3px solid var(--ink);border-radius:99px;background:#fff;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+input[type=text],input[type=date],textarea{width:100%;font:inherit;padding:11px 12px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink)}
+:focus-visible{outline:4px solid var(--pink);outline-offset:2px}
+.sec{display:none}
+.go{width:100%;font:inherit;font-size:1.3rem;font-weight:800;padding:16px;border:3px solid var(--ink);border-radius:18px;background:var(--pink);color:#fff;box-shadow:7px 7px 0 var(--ink);cursor:pointer;transition:transform .1s,box-shadow .1s}
+.go:active{transform:translate(5px,5px);box-shadow:2px 2px 0 var(--ink)}
+.go:disabled{opacity:.6}
+.msg{min-height:1.4em;margin:12px 0 0;font-weight:700}
+#done{display:none;text-align:center}
+#done .em{font-size:4rem;margin:0}
+pre{white-space:pre-wrap;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:12px;font-size:.85rem}
+.contact{margin-top:8px}
+.contact p{margin:2px 0}
+.contact a{color:var(--ink);font-weight:800;text-decoration:underline;text-underline-offset:3px;word-break:break-all}
+footer{margin-top:34px;text-align:center;font-weight:700;border-top:3px solid var(--ink);padding-top:16px}
+footer span{display:block;font-weight:400;font-size:.85rem;opacity:.7;margin-top:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div id="formWrap">
+<h1>placement <span>check-in</span></h1>
+<p class="lead">Takes 1 minute. Tell us where you stand so we can plan better for everyone.</p>
+
+<div class="card sun">
+<h2>upcoming drives</h2>
+<div id="drives"></div>
+</div>
+
+<div class="card">
+<div class="q" style="margin-top:0">Your name</div><input type="text" id="name" autocomplete="name">
+<div class="q">USN / roll number</div><input type="text" id="usn" autocapitalize="characters">
+<div class="q">Where are you right now?</div>
+<div class="big">
+<button type="button" id="bPlaced" aria-pressed="false">I’m placed</button>
+<button type="button" id="bNot" aria-pressed="false">Not placed yet</button>
+</div>
+</div>
+
+<div class="card mint sec" id="placedSec">
+<h2>nice, where?</h2>
+<div class="q">Pick the company (or companies)</div>
+<div class="chips" id="placedChips"></div>
+<div class="q">Not in the list? Type it here</div><input type="text" id="otherCo">
+<div class="q">Role (optional)</div><input type="text" id="role">
+<div id="offers"></div>
+</div>
+
+<div class="card lil sec" id="notSec">
+<h2>not yet? we’ve got you</h2>
+<div class="q">Drives you’ve already attended</div>
+<div class="chips" id="attChips"></div>
+<div class="q">Upcoming drives you want to attend</div>
+<div class="chips" id="intChips"></div>
+<div class="q">Where do you need help?</div>
+<div class="chips" id="helpChips"></div>
+</div>
+
+<button class="go" id="send">Submit</button>
+<p class="msg" id="msg" role="status"></p>
+</div>
+
+<div class="card mint" id="done">
+<h2>Submitted</h2>
+<p id="doneTxt">Thanks, we’ve got your response.</p>
+<div id="doneDrives"></div>
+<pre id="copyBox" hidden></pre>
+<button class="go" id="copyBtn" hidden style="margin-top:12px">Copy my response</button>
+</div>
+
+<div class="card sky contact">
+<h2>questions? talk to the TPO</h2>
+<p><b>Vivekanand Biradar</b><br>Training and Placement Officer</p>
+<p>Mobile: <a href="tel:+919880022293">9880022293</a></p>
+<p>Email: <a href="mailto:laecplacement@laec.edu.in">laecplacement@laec.edu.in</a></p>
+</div>
+
+<footer>Lingaraj Appa Engineering College, Bidar<span>Training and Placement updates</span></footer>
+</main>
+
+<script>
+/* ===================== EDIT THESE ===================== */
+// Paste your Google Apps Script web app URL (same one as the feedback form works after you update the script).
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbzWvxZ2i-l-vmxCOpcinz1bsXGIdskV8ZRK_RuJLuYjL4Lns4oXQKzagewCmz201HQ89A/exec";
+
+// Companies that conducted drives in your college (one name per line, in quotes, comma at the end).
+const COMPANIES=["Echo Brains","VStand4You","Avgova Solutions","TAP Academy","Destination Careers","String Stack","Electrobtech","GQT","Fortune Cloud","Dhee Coding Lab","KIA Motors","Foxconn","MRF"];
+
+// Upcoming drives. date format is YYYY-MM-DD. Past dates are hidden automatically.
+const UPCOMING=[
+  {company:"Pentagon",date:"2026-12-07",mode:"On campus (offline drive)",note:""}
+];
+
+const HELP=["Aptitude","Coding","Resume","Mock interviews","Communication","Off-campus openings"];
+/* ====================================================== */
+
+const OFF={};
+function pair(parent,store,key,opts){
+  const w=document.createElement("div");w.className="chips";
+  opts.forEach(v=>{const b=document.createElement("button");b.type="button";b.textContent=v;b.setAttribute("aria-pressed",String(store[key]===v));
+    b.onclick=()=>{store[key]=v;[...w.children].forEach(c=>c.setAttribute("aria-pressed",String(c===b)))};w.appendChild(b)});
+  parent.appendChild(w);
+}
+function names(){const n=[...SEL.placed];const o=$("otherCo").value.trim();if(o)n.push(o);return n}
+function renderOffers(){
+  const box=$("offers");box.textContent="";
+  names().forEach(n=>{
+    const x=OFF[n]=OFF[n]||{};
+    const c=document.createElement("div");c.className="drive";c.style.display="block";
+    const h=document.createElement("h3");h.textContent=n;c.appendChild(h);
+    const q1=document.createElement("div");q1.className="q";q1.textContent="Got the offer letter?";c.appendChild(q1);
+    pair(c,x,"offer",["Yes, received","Not yet"]);
+    const q2=document.createElement("div");q2.className="q";q2.textContent="Joining date (leave empty if not known)";c.appendChild(q2);
+    const d=document.createElement("input");d.type="date";d.value=x.join||"";d.oninput=()=>{x.join=d.value};c.appendChild(d);
+    box.appendChild(c);
+  });
+}
+const $=id=>document.getElementById(id);
+const MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+const today=new Date();today.setHours(0,0,0,0);
+const live=UPCOMING.map(u=>({...u,d:new Date(u.date+"T00:00:00")})).filter(u=>u.d>=today).sort((a,b)=>a.d-b.d);
+
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function renderDrives(target){
+  target.textContent="";
+  if(!live.length){target.appendChild(el("p","","Upcoming drive dates will be posted here soon."));return}
+  live.forEach(u=>{
+    const days=Math.round((u.d-today)/864e5);
+    const r=el("div","drive");
+    const dt=el("div","date");dt.appendChild(el("b","",String(u.d.getDate())));dt.appendChild(el("small","",MON[u.d.getMonth()]));
+    const info=el("div");info.appendChild(el("h3","",u.company));info.appendChild(el("p","",u.note?u.mode+" · "+u.note:u.mode));
+    info.appendChild(el("span","left",days===0?"today":days===1?"tomorrow":"in "+days+" days"));
+    r.append(dt,info);target.appendChild(r);
+  });
+}
+renderDrives($("drives"));
+
+const SEL={placed:new Set(),att:new Set(),int:new Set(),help:new Set()};
+function chips(target,items,set){
+  items.forEach(v=>{const b=el("button","",v);b.type="button";b.setAttribute("aria-pressed","false");
+    b.onclick=()=>{const on=!set.has(v);on?set.add(v):set.delete(v);b.setAttribute("aria-pressed",String(on))};target.appendChild(b)});
+}
+chips($("placedChips"),COMPANIES,SEL.placed);
+$("placedChips").addEventListener("click",renderOffers);$("otherCo").addEventListener("input",renderOffers);
+chips($("attChips"),COMPANIES,SEL.att);
+chips($("intChips"),live.map(u=>u.company),SEL.int);
+chips($("helpChips"),HELP,SEL.help);
+if(!live.length)$("intChips").parentElement.removeChild($("intChips").previousElementSibling),$("intChips").remove();
+
+let status="";
+function setStatus(s){
+  status=s;
+  $("bPlaced").setAttribute("aria-pressed",String(s==="Placed"));
+  $("bNot").setAttribute("aria-pressed",String(s==="Not placed yet"));
+  $("placedSec").style.display=s==="Placed"?"block":"none";
+  $("notSec").style.display=s==="Not placed yet"?"block":"none";
+}
+$("bPlaced").onclick=()=>setStatus("Placed");
+$("bNot").onclick=()=>setStatus("Not placed yet");
+
+function row(){
+  const j=s=>[...s].join(", ");
+  return {_tab:"Placements",Time:new Date().toLocaleString(),Name:$("name").value.trim(),USN:$("usn").value.trim().toUpperCase(),Status:status,
+    Placed_companies:status==="Placed"?j(SEL.placed):"",Other_company:status==="Placed"?$("otherCo").value.trim():"",Role:status==="Placed"?$("role").value.trim():"",
+    Offer_details:status==="Placed"?names().map(n=>{const x=OFF[n]||{};return n+": offer letter "+(x.offer||"not answered")+", joining "+(x.join||"not known")}).join(" | "):"",
+    Attended_drives:status==="Not placed yet"?j(SEL.att):"",Interested_drives:status==="Not placed yet"?j(SEL.int):"",Need_help:status==="Not placed yet"?j(SEL.help):""};
+}
+
+$("send").onclick=async()=>{
+  const r=row();
+  if(!r.Name||!r.USN){$("msg").textContent="Add your name and USN first.";return}
+  if(!status){$("msg").textContent="Pick placed or not placed yet.";return}
+  if(status==="Placed"&&!r.Placed_companies&&!r.Other_company){$("msg").textContent="Pick your company or type it in.";return}
+  if(status==="Placed"&&names().some(n=>!(OFF[n]&&OFF[n].offer))){$("msg").textContent="Tell us if you got the offer letter for each company.";return}
+  $("msg").textContent="";$("send").disabled=true;
+  let ok=false;
+  if(SHEET_URL){
+    try{await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(r)});ok=true}catch(e){}
+    if(!ok){$("msg").textContent="Couldn’t send. Check your connection and tap Submit again.";$("send").disabled=false;return}
+  }
+  $("formWrap").style.display="none";$("done").style.display="block";scrollTo(0,0);
+  if(status==="Placed"){$("doneTxt").textContent="Congratulations! Thanks for updating us."}
+  else{$("doneTxt").textContent="Your response is in. Here’s what’s coming up, so keep your resume ready.";renderDrives($("doneDrives"))}
+  if(!ok){
+    const t=Object.entries(r).filter(([k])=>k!=="_tab").map(([k,v])=>k+": "+v).join("\n");
+    $("copyBox").hidden=false;$("copyBox").textContent=t;$("copyBtn").hidden=false;
+    $("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(t);$("copyBtn").textContent="Copied"}catch(e){}};
+  }
+};
+</script>
+</body>
+</html>
