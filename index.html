@@ -68,6 +68,13 @@ footer span{display:block;font-weight:400;font-size:.85rem;opacity:.7;margin-top
 .conf{position:fixed;top:-20px;z-index:100;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 .tag{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem;background:var(--ink);color:var(--paper);padding:2px 10px;border-radius:99px;margin-bottom:6px}
+
+/* placed today */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:12px}
+.pgrid div{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:8px 12px;font-weight:700}
+.pgrid small{flex:none;font-size:.7rem;font-weight:700;background:var(--ink);color:var(--paper);border-radius:99px;padding:1px 9px}
+.psub{margin:0;font-size:.9rem;opacity:.8}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.ticker div{animation:none!important}}
 </style>
 </head>
@@ -84,6 +91,13 @@ footer span{display:block;font-weight:400;font-size:.85rem;opacity:.7;margin-top
 <span class="sticker">mark your calendar</span>
 <h2>upcoming drives</h2>
 <div id="drives"></div>
+</div>
+
+<div class="card mint" id="placedToday" hidden>
+<span class="sticker" id="pdSticker"></span>
+<h2>placed today 🎉</h2>
+<p class="psub" id="pdSub"></p>
+<div class="pgrid" id="pdList"></div>
 </div>
 
 <div class="card">
@@ -146,7 +160,7 @@ footer span{display:block;font-weight:400;font-size:.85rem;opacity:.7;margin-top
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbzWvxZ2i-l-vmxCOpcinz1bsXGIdskV8ZRK_RuJLuYjL4Lns4oXQKzagewCmz201HQ89A/exec";
 
 // Companies that conducted drives in your college (one name per line, in quotes, comma at the end).
-const COMPANIES=["Echo Brains","VStand4You","Avgova Solutions","TAP Academy","Destination Careers","String Stack","Electrobtech","GQT","Fortune Cloud","Dhee Coding Lab","KIA Motors","Foxconn","MRF"];
+const COMPANIES=["Echo Brains","VStand4You","Avgova Solutions","TAP Academy","Destination Careers","String Stack","Electrobtech","GQT","Fortune Cloud","Dhee Coding Lab","KIA Motors","Foxconn","MRF","Pentagon"];
 
 // Upcoming drives. date format is YYYY-MM-DD. Past dates are hidden automatically.
 const UPCOMING=[
@@ -154,6 +168,26 @@ const UPCOMING=[
   // date is optional. Leave it out if not announced and the card shows "TBA".
   {company:"Recruitment Drive at SBR, Kalaburagi",date:"2026-12-06",mode:"Registration required",note:"tap to register",
    link:"https://docs.google.com/forms/d/e/1FAIpQLSdLpb2seMQIZ5iKg1QofQ-cV-7FLW8f-WuDKPwor1fCjait5Q/viewform"}
+];
+
+// Students selected in a drive. Leave the list empty ([]) to hide the "placed today" card.
+const PLACED_DRIVE={company:"Pentagon",date:"7 Dec 2026"};
+const PLACED_TODAY=[
+  {name:"Avanthika",branch:"CSE"},
+  {name:"Vaibhav",branch:"CSE"},
+  {name:"Safa Sameen",branch:"CSE"},
+  {name:"Shek Qizra Zainab",branch:"CSE"},
+  {name:"Srushti",branch:"CSE"},
+  {name:"Priyanka Roy",branch:"CSE"},
+  {name:"Ashwini Biradar",branch:"CSE"},
+  {name:"Bhagyashree",branch:"CSE"},
+  {name:"Arati Biradar",branch:"CSE"},
+  {name:"Aishwarya Patil",branch:"CSE"},
+  {name:"M Yuvraj",branch:"EEE"},
+  {name:"Omkala Reddy",branch:"BCA"},
+  {name:"Kavya",branch:"CSE"},
+  {name:"Syed Bilal Adnan Hussain",branch:"CSE"},
+  {name:"Yogesh Biradar",branch:"CSE"}
 ];
 
 const HELP=["Aptitude","Coding","Resume","Mock interviews","Communication","Off-campus openings"];
@@ -203,6 +237,16 @@ function renderDrives(target){
   });
 }
 renderDrives($("drives"));
+
+function renderPlaced(){
+  if(!PLACED_TODAY.length)return;
+  $("placedToday").hidden=false;
+  $("pdSticker").textContent=PLACED_DRIVE.company;
+  $("pdSub").textContent=PLACED_TODAY.length+" selected · "+PLACED_DRIVE.company+" · "+PLACED_DRIVE.date;
+  const g=$("pdList");
+  PLACED_TODAY.forEach(s=>{const c=el("div");c.appendChild(el("span","",s.name));c.appendChild(el("small","",s.branch));g.appendChild(c)});
+}
+renderPlaced();
 
 const SEL={placed:new Set(),att:new Set(),int:new Set(),help:new Set()};
 function chips(target,items,set){
