@@ -48,6 +48,38 @@ pre{white-space:pre-wrap;text-align:left;background:#fff;border:3px solid var(--
 .contact{margin-top:8px}
 .contact p{margin:2px 0}
 .contact a{color:var(--ink);font-weight:800;text-decoration:underline;text-underline-offset:3px;word-break:break-all}
+.brand{display:flex;border:3px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:7px 7px 0 var(--ink);margin:0 0 16px;background:#000}
+.brand .xor{flex:1;background:#f8f8f5;display:flex;flex-direction:column;justify-content:center;padding:12px 18px;position:relative}
+.xor small{font-size:.62rem;letter-spacing:.14em;color:#444;font-weight:600;display:flex;justify-content:space-between;gap:6px}
+.xor b{font-size:clamp(2.6rem,12vw,3.3rem);line-height:.9;font-weight:800;letter-spacing:-.05em;color:#0c0d10;margin-top:6px}
+.xor b i{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:#ff6a00;margin-left:.04em}
+
+.wall .wsub{margin:0 0 6px;font-size:.92rem}
+.wall details{border:3px solid var(--ink);border-radius:16px;background:#fff;margin-top:10px;box-shadow:4px 4px 0 var(--ink)}
+.wall summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;font-weight:800;font-size:1.02rem}
+.wall summary::-webkit-details-marker{display:none}
+.wall summary .r{display:flex;align-items:center;gap:8px}
+.wall .cnt{background:var(--ink);color:var(--paper);border-radius:99px;padding:1px 11px;font-size:.85rem}
+.wall .cnt.zero{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.wall summary:after{content:"+";font-size:1.4rem;line-height:1;transition:transform .2s}
+.wall details[open] summary:after{transform:rotate(45deg)}
+.wall ol.list{list-style:none;margin:0;padding:0 14px 12px;counter-reset:n}
+.wall ol.list li{counter-increment:n;display:flex;align-items:center;gap:12px;padding:8px 0;border-top:2px solid color-mix(in srgb,var(--ink) 12%,transparent);font-weight:600}
+.wall ol.list li:first-child{border-top:0}
+.wall ol.list li:before{content:counter(n);flex:none;width:28px;height:28px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:800;background:var(--mint)}
+.wall ol.list.wait li:before{background:#fff;border-style:dashed}
+.wall ol.list.wait li{opacity:.8}
+.wall .lab{padding:0 14px 6px;font-size:.76rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.65}
+.nm{border:2px solid var(--ink);border-radius:99px;padding:3px 11px;font-size:.88rem;font-weight:600;background:var(--mint)}
+.nm.wait{background:#fff;border-style:dashed;opacity:.8}
+.wall .empty{padding:0 14px 14px;font-size:.88rem;opacity:.75}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stats div{border:3px solid var(--ink);border-radius:14px;background:#fff;padding:9px 4px;text-align:center;box-shadow:3px 3px 0 var(--ink)}
+.stats b{display:block;font-size:1.8rem;line-height:1;font-weight:800;letter-spacing:-.03em}
+.stats span{font-size:.72rem;font-weight:600;opacity:.75}
+.wq{width:100%;font:inherit;padding:11px 12px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink)}
+.share{font:inherit;font-weight:800;font-size:1rem;padding:11px 16px;border:3px solid var(--ink);border-radius:14px;background:var(--lilac);color:var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer;margin:-10px 0 22px;transition:transform .1s,box-shadow .1s}
+.share:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
 footer{margin-top:34px;text-align:center;font-weight:700;border-top:3px solid var(--ink);padding-top:16px}
 footer span{display:block;font-weight:400;font-size:.85rem;opacity:.7;margin-top:2px}
 
@@ -68,13 +100,6 @@ footer span{display:block;font-weight:400;font-size:.85rem;opacity:.7;margin-top
 .conf{position:fixed;top:-20px;z-index:100;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 .tag{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem;background:var(--ink);color:var(--paper);padding:2px 10px;border-radius:99px;margin-bottom:6px}
-
-/* placed today */
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:12px}
-.pgrid div{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:8px 12px;font-weight:700}
-.pgrid small{flex:none;font-size:.7rem;font-weight:700;background:var(--ink);color:var(--paper);border-radius:99px;padding:1px 9px}
-.psub{margin:0;font-size:.9rem;opacity:.8}
-
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.ticker div{animation:none!important}}
 </style>
 </head>
@@ -83,9 +108,14 @@ footer span{display:block;font-weight:400;font-size:.85rem;opacity:.7;margin-top
 <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 <main>
+<div class="brand" aria-label="XOR Student Technical Club, LAEC Bidar">
+<div class="xor"><small><span>STUDENT TECHNICAL CLUB</span></small><b>XOR<i></i></b><small><span>LAEC BIDAR</span></small></div>
+</div>
 <div id="formWrap">
 <h1>placement <span>check-in</span></h1>
 <p class="lead">Quick check-in. One minute, no cap. Tell us where you stand so we can plan better for everyone.</p>
+
+<button type="button" class="share" id="share">Share with your class</button>
 
 <div class="card sun">
 <span class="sticker">mark your calendar</span>
@@ -93,11 +123,14 @@ footer span{display:block;font-weight:400;font-size:.85rem;opacity:.7;margin-top
 <div id="drives"></div>
 </div>
 
-<div class="card mint" id="placedToday" hidden>
-<span class="sticker" id="pdSticker"></span>
-<h2>placed today 🎉</h2>
-<p class="psub" id="pdSub"></p>
-<div class="pgrid" id="pdList"></div>
+<div class="card lil wall" id="wall">
+<span class="sticker alt">pentagon results</span>
+<h2>placement wall</h2>
+<p class="wsub">Who got in, company by company. Solid numbers have the offer letter, dashed numbers are selected and waiting for the letter. Pentagon is the official final list.</p>
+<div class="stats" id="stats"></div>
+<input type="search" id="wq" class="wq" placeholder="Search your name" aria-label="Search your name">
+<p class="empty" id="wnone" hidden style="padding:10px 0 0;margin:0">No match. If you got placed, fill the form below.</p>
+<div id="wallList"></div>
 </div>
 
 <div class="card">
@@ -151,43 +184,22 @@ footer span{display:block;font-weight:400;font-size:.85rem;opacity:.7;margin-top
 <p>Email: <a href="mailto:laecplacement@laec.edu.in">laecplacement@laec.edu.in</a></p>
 </div>
 
-<footer>Lingaraj Appa Engineering College, Bidar<span>Training and Placement updates</span></footer>
+<footer>Lingaraj Appa Engineering College, Bidar<span>XOR Student Technical Club</span></footer>
 </main>
 
 <script>
 /* ===================== EDIT THESE ===================== */
 // Paste your Google Apps Script web app URL (same one as the feedback form works after you update the script).
-const SHEET_URL = "https://script.google.com/macros/s/AKfycbzWvxZ2i-l-vmxCOpcinz1bsXGIdskV8ZRK_RuJLuYjL4Lns4oXQKzagewCmz201HQ89A/exec";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbxh4nM0c0tNbaJT75kSgFeoNmAjTeUDcUU69QcSxEbMJ2JtGgtdYy0hRSpdGMYIbQ/exec";
 
 // Companies that conducted drives in your college (one name per line, in quotes, comma at the end).
 const COMPANIES=["Echo Brains","VStand4You","Avgova Solutions","TAP Academy","Destination Careers","String Stack","Electrobtech","GQT","Fortune Cloud","Dhee Coding Lab","KIA Motors","Foxconn","MRF","Pentagon"];
 
 // Upcoming drives. date format is YYYY-MM-DD. Past dates are hidden automatically.
 const UPCOMING=[
-  {company:"Pentagon",date:"2026-12-07",mode:"On campus (offline drive)",note:""},
   // date is optional. Leave it out if not announced and the card shows "TBA".
-  {company:"Recruitment Drive at SBR, Kalaburagi",date:"2026-12-06",mode:"Registration required",note:"tap to register",
+  {company:"6th Recruitment Drive at SBR, Kalaburagi",date:"2026-12-06",mode:"Registration required",note:"tap to register",
    link:"https://docs.google.com/forms/d/e/1FAIpQLSdLpb2seMQIZ5iKg1QofQ-cV-7FLW8f-WuDKPwor1fCjait5Q/viewform"}
-];
-
-// Students selected in a drive. Leave the list empty ([]) to hide the "placed today" card.
-const PLACED_DRIVE={company:"Pentagon",date:"7 Dec 2026"};
-const PLACED_TODAY=[
-  {name:"Avanthika",branch:"CSE"},
-  {name:"Vaibhav",branch:"CSE"},
-  {name:"Safa Sameen",branch:"CSE"},
-  {name:"Shek Qizra Zainab",branch:"CSE"},
-  {name:"Srushti",branch:"CSE"},
-  {name:"Priyanka Roy",branch:"CSE"},
-  {name:"Ashwini Biradar",branch:"CSE"},
-  {name:"Bhagyashree",branch:"CSE"},
-  {name:"Arati Biradar",branch:"CSE"},
-  {name:"Aishwarya Patil",branch:"CSE"},
-  {name:"M Yuvraj",branch:"EEE"},
-  {name:"Omkala Reddy",branch:"BCA"},
-  {name:"Kavya",branch:"CSE"},
-  {name:"Syed Bilal Adnan Hussain",branch:"CSE"},
-  {name:"Yogesh Biradar",branch:"CSE"}
 ];
 
 const HELP=["Aptitude","Coding","Resume","Mock interviews","Communication","Off-campus openings"];
@@ -209,6 +221,8 @@ function renderOffers(){
     const h=document.createElement("h3");h.textContent=n;c.appendChild(h);
     const q1=document.createElement("div");q1.className="q";q1.textContent="Got the offer letter?";c.appendChild(q1);
     pair(c,x,"offer",["Yes, received","Not yet"]);
+    const qc=document.createElement("div");qc.className="q";qc.textContent="Confirm: are you joining?";c.appendChild(qc);
+    pair(c,x,"confirm",["Yes, I’m joining","Not sure yet","Not joining"]);
     const q2=document.createElement("div");q2.className="q";q2.textContent="Joining date (leave empty if not known)";c.appendChild(q2);
     const d=document.createElement("input");d.type="date";d.value=x.join||"";d.oninput=()=>{x.join=d.value};c.appendChild(d);
     box.appendChild(c);
@@ -238,16 +252,6 @@ function renderDrives(target){
 }
 renderDrives($("drives"));
 
-function renderPlaced(){
-  if(!PLACED_TODAY.length)return;
-  $("placedToday").hidden=false;
-  $("pdSticker").textContent=PLACED_DRIVE.company;
-  $("pdSub").textContent=PLACED_TODAY.length+" selected · "+PLACED_DRIVE.company+" · "+PLACED_DRIVE.date;
-  const g=$("pdList");
-  PLACED_TODAY.forEach(s=>{const c=el("div");c.appendChild(el("span","",s.name));c.appendChild(el("small","",s.branch));g.appendChild(c)});
-}
-renderPlaced();
-
 const SEL={placed:new Set(),att:new Set(),int:new Set(),help:new Set()};
 function chips(target,items,set){
   items.forEach(v=>{const b=el("button","",v);b.type="button";b.setAttribute("aria-pressed","false");
@@ -275,7 +279,7 @@ function row(){
   const j=s=>[...s].join(", ");
   return {_tab:"Placements",Time:new Date().toLocaleString(),Name:$("name").value.trim(),USN:$("usn").value.trim().toUpperCase(),Status:status,
     Placed_companies:status==="Placed"?j(SEL.placed):"",Other_company:status==="Placed"?$("otherCo").value.trim():"",Role:status==="Placed"?$("role").value.trim():"",
-    Offer_details:status==="Placed"?names().map(n=>{const x=OFF[n]||{};return n+": offer letter "+(x.offer||"not answered")+", joining "+(x.join||"not known")}).join(" | "):"",
+    Offer_details:status==="Placed"?names().map(n=>{const x=OFF[n]||{};return n+": offer letter "+(x.offer||"not answered")+", joining confirmed: "+(x.confirm||"not answered")+", joining date "+(x.join||"not known")}).join(" | "):"",
     Attended_drives:status==="Not placed yet"?j(SEL.att):"",Interested_drives:status==="Not placed yet"?j(SEL.int):"",Need_help:status==="Not placed yet"?j(SEL.help):""};
 }
 
@@ -284,7 +288,7 @@ $("send").onclick=async()=>{
   if(!r.Name||!r.USN){$("msg").textContent="Add your name and USN first.";return}
   if(!status){$("msg").textContent="Pick placed or not placed yet.";return}
   if(status==="Placed"&&!r.Placed_companies&&!r.Other_company){$("msg").textContent="Pick your company or type it in.";return}
-  if(status==="Placed"&&names().some(n=>!(OFF[n]&&OFF[n].offer))){$("msg").textContent="Tell us if you got the offer letter for each company.";return}
+  if(status==="Placed"&&names().some(n=>!(OFF[n]&&OFF[n].offer&&OFF[n].confirm))){$("msg").textContent="For each company, answer the offer letter and joining confirmation questions.";return}
   $("msg").textContent="";$("send").disabled=true;
   let ok=false;
   if(SHEET_URL){
@@ -300,11 +304,63 @@ $("send").onclick=async()=>{
     $("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(t);$("copyBtn").textContent="Copied"}catch(e){}};
   }
 };
+const WALL=[{"co": "Pentagon", "official": true, "offer": ["Avanthika", "Vaibhav", "Safa Sameen", "Shek Qizra Zainab", "Srushti", "Priyanka Roy", "Ashwini Biradar", "Bhagyashree", "Arati Biradar", "Aishwarya Patil", "M Yuvraj", "Omkala Reddy", "Kavya", "Syed Bilal Adnan Hussain", "Yogesh Biradar"], "wait": []}, {"co": "Avgova Solutions", "official": false, "offer": ["Ashwini", "Md Irfan Khan", "Payal", "Praneeta Biradar", "Pranoti", "Roopa", "Shivaranjini", "Sukanya Bhushetty", "Syed Shoeib Akther", "Vaishnavi Raga"], "wait": []}, {"co": "GQT", "official": false, "offer": ["Bhoomika", "Md Irfan Khan", "Pallavi patil", "Praneeta Biradar", "Pranoti", "Roopa", "Syed Irfan Ahmed", "Syed Shoeib Akther", "Tauz Ul Imam"], "wait": []}, {"co": "Foxconn", "official": false, "offer": ["Anand Patil", "Bhavani Biradar", "D K Pragnya", "Durga Patil", "Vaishnavi"], "wait": ["Bhoomika", "Pranoti", "Roopa", "Shivaranjini", "Sukanya Bhushetty"]}, {"co": "Echo Brains", "official": false, "offer": ["Pranoti", "Rutuja", "Syed Mohammed Hasan"], "wait": []}, {"co": "VStand4You", "official": false, "offer": ["Praneeta Biradar", "Sapna", "Sukanya Bhushetty"], "wait": []}, {"co": "Destination Careers", "official": false, "offer": ["Shivaranjini", "Sukanya Bhushetty"], "wait": ["Praneeta Biradar"]}, {"co": "TAP Academy", "official": false, "offer": ["Sukanya Bhushetty", "Syed Shoeib Akther"], "wait": ["Praneeta Biradar"]}, {"co": "Fortune Cloud", "official": false, "offer": ["Laxmi"], "wait": ["Bhoomika", "Praneeta Biradar", "Rutuja", "Shivaranjini", "Sukanya Bhushetty", "Syed Irfan Ahmed", "simran Shaikh"]}, {"co": "Dhee Coding Lab", "official": false, "offer": ["Manjurani"], "wait": ["Md Irfan Khan"]}, {"co": "KIA Motors", "official": false, "offer": ["Md Irfan Khan"], "wait": []}, {"co": "String Stack", "official": false, "offer": ["Tauz Ul Imam"], "wait": []}, {"co": "MRF", "official": false, "offer": [], "wait": ["D K Pragnya", "Vivek", "Vivek Allure"]}, {"co": "Electrobtech", "official": false, "offer": [], "wait": ["Md Kaif Ahmed", "Shrinath Jadhav"]}];
+(function(){
+  const box=$("wallList");
+  WALL.forEach((c,i)=>{
+    const d=document.createElement("details");if(i===0)d.open=true;
+    const s=document.createElement("summary");
+    s.appendChild(el("span","",c.co));
+    const r=el("span","r");
+    if(c.official)r.appendChild(el("span","left","final list"));
+    r.appendChild(el("span","cnt"+(c.offer.length?"":" zero"),String(c.offer.length)));
+    s.appendChild(r);d.appendChild(s);
+    if(c.offer.length){
+      if(!c.official)d.appendChild(el("div","lab","Offer letter received"));
+      const n=el("ol","list");c.offer.forEach(x=>n.appendChild(el("li","",x)));d.appendChild(n);
+    }
+    if(c.wait.length){
+      d.appendChild(el("div","lab","Selected, letter awaited"));
+      const n=el("ol","list wait");c.wait.forEach(x=>n.appendChild(el("li","",x)));d.appendChild(n);
+    }
+    if(!c.offer.length&&!c.wait.length)d.appendChild(el("div","empty","No one has reported this one yet."));
+    box.appendChild(d);
+  });
+})();
+
+(function(){
+  const all=WALL.flatMap(c=>c.offer);
+  const cnt={};WALL.forEach(c=>c.offer.forEach(n=>{const k=n.toLowerCase();cnt[k]=(cnt[k]||0)+1}));
+  const multi=Object.values(cnt).filter(v=>v>=2).length;
+  [[all.length,"selections"],[WALL.filter(c=>c.offer.length).length,"companies"],[multi,"with 2+ offers"]].forEach(([v,l])=>{
+    const d=el("div");d.appendChild(el("b","",String(v)));d.appendChild(el("span","",l));$("stats").appendChild(d);
+  });
+  const ds=[...document.querySelectorAll("#wallList details")];
+  $("wq").addEventListener("input",()=>{
+    const q=$("wq").value.trim().toLowerCase();let shown=0;
+    ds.forEach((d,i)=>{
+      let any=false;
+      d.querySelectorAll("li").forEach(li=>{const m=!q||li.textContent.toLowerCase().includes(q);li.style.display=m?"":"none";if(m)any=true});
+      d.querySelectorAll("ol").forEach(o=>o.style.display=[...o.children].some(l=>l.style.display!=="none")?"":"none");
+      d.querySelectorAll(".lab").forEach(b=>b.style.display=b.nextElementSibling&&b.nextElementSibling.style.display==="none"?"none":"");
+      d.querySelectorAll(".empty").forEach(e=>e.style.display=q?"none":"");
+      const vis=!q||any;d.style.display=vis?"":"none";if(vis)shown++;
+      d.open=q?any:i===0;
+    });
+    $("wnone").hidden=!(q&&!shown);
+  });
+  $("share").onclick=()=>{
+    const text="Placement check-in for our class. Fill it, check the placement wall and see upcoming drives: ";
+    if(navigator.share){navigator.share({title:"Placement check-in",text:text,url:location.href}).catch(()=>{});}
+    else window.open("https://wa.me/?text="+encodeURIComponent(text+location.href),"_blank","noopener");
+  };
+})();
+
 /* ticker, progress, confetti */
 (function(){
   const nx=live.find(u=>u.d);
   const dd=nx?Math.round((nx.d-today)/864e5):0;
-  const items=["PLACEMENT CHECK-IN","LAEC BIDAR",nx?("NEXT DRIVE: "+nx.company.toUpperCase()+(dd===0?" TODAY":dd===1?" TOMORROW":" IN "+dd+" DAYS")):"TAP A DRIVE BELOW TO REGISTER","UPDATE YOUR STATUS"];
+  const items=["PLACEMENT CHECK-IN","LAEC BIDAR",nx?("NEXT DRIVE: "+nx.company.toUpperCase()+(dd===0?" TODAY":dd===1?" TOMORROW":" IN "+dd+" DAYS")):"PENTAGON RESULTS ARE OUT","UPDATE YOUR STATUS"];
   const line=items.join("   //   ")+"   //   ";
   $("tick").textContent=line.repeat(4);
 })();
@@ -313,7 +369,7 @@ function progress(){
   if($("name").value.trim())n++;
   if($("usn").value.trim())n++;
   if(status)n++;
-  if(status==="Not placed yet"||(status==="Placed"&&names().length&&names().every(x=>OFF[x]&&OFF[x].offer)))n++;
+  if(status==="Not placed yet"||(status==="Placed"&&names().length&&names().every(x=>OFF[x]&&OFF[x].offer&&OFF[x].confirm)))n++;
   $("progBar").style.width=(n*25)+"%";
 }
 document.addEventListener("input",progress);
